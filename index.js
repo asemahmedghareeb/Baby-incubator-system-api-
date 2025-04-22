@@ -5,15 +5,14 @@ import jwt from "jsonwebtoken";
 import express from "express";
 import dotenv from "dotenv";
 import path from "path";
-import fs from "fs";
 
-import userRoutes from "./controllers/user.controller.js";
-import incubatorRoutes from "./controllers/incubator.controller.js";
-import hospitalRoutes from "./controllers/hospital.controller.js";
-import searchRoute from "./controllers/search.controller.js";
-import reservationRoutes from "./controllers/reservation.controller.js";
-import reservationsStaffRoutes from "./controllers/reservationsStaff.controller.js";
-import staffRoutes from "./controllers/staff.controller.js";
+import userRoutes from "./routes/user.route.js";
+import incubatorRoutes from "./routes/incubator.routes.js";
+import hospitalRoutes from "./routes/hospital.route.js";
+import searchRoute from "./routes/search.route.js";
+import reservationRoutes from "./routes/reservation.route.js";
+import reservationsStaffRoutes from "./routes/reservationsStaff.route.js";
+import staffRoutes from "./routes/staff.route.js";
 
 dotenv.config();
 
@@ -29,7 +28,7 @@ export const connectedParents = new Map();
 
 wss.on("connection", (ws, req) => {
   ws.on("error", console.error);
-
+  
   ws.on("close", () => {
     switch (ws.role) {
       case "staff":
